@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Untuk Kamu ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Musik latar opsional: taruh file lagu.mp3 sejajar dengan index.html -->
+  <audio id="bgMusic" src="lagu.mp3" loop preload="auto"></audio>
+  <button id="musicToggle" class="music-btn hidden" aria-label="Putar atau matikan musik">♪</button>
+
+  <main id="app">
+    <!-- 1. LAYAR PIN -->
+    <section id="scene-pin" class="scene active">
+      <div class="pin-bg"></div>
+      <div class="pin-card">
+        <!-- Ilustrasi gembok & kunci pita -->
+        <div class="lock-art" aria-hidden="true">
+          <svg viewBox="0 0 180 105" class="lock-svg">
+            <!-- Gagang gembok -->
+            <path d="M56 46 V30 C56 12, 92 12, 92 30 V46" fill="none" stroke="#c89b62" stroke-width="8" stroke-linecap="round"/>
+            <path d="M56 46 V30 C56 12, 92 12, 92 30 V46" fill="none" stroke="#f0d5a4" stroke-width="3" stroke-linecap="round"/>
+            <!-- Badan gembok hati -->
+            <path d="M74 96 C46 80, 42 54, 54 44 C64 36, 72 44, 74 49 C76 44, 84 36, 94 44 C106 54, 102 80, 74 96 Z" fill="url(#lockGrad)" stroke="#9e6d4b" stroke-width="1.5"/>
+            <!-- Aksen bunga kecil di gembok -->
+            <circle cx="58" cy="52" r="6" fill="#d97a8c"/>
+            <circle cx="58" cy="52" r="2.5" fill="#f7e3b5"/>
+            <circle cx="89" cy="56" r="5" fill="#8b2b3f"/>
+            <circle cx="89" cy="56" r="2" fill="#f3c5cc"/>
+            <!-- Lubang kunci -->
+            <circle cx="74" cy="64" r="4.5" fill="#422128"/>
+            <path d="M71.8 66 L76.2 66 L77.5 76 L70.5 76 Z" fill="#422128"/>
+            <!-- Pita & Kunci -->
+            <g transform="translate(106,36)">
+              <path d="M12 10 C0 -2, -4 14, 10 14 Z" fill="#9c2940"/>
+              <path d="M16 10 C28 -2, 32 14, 18 14 Z" fill="#b43952"/>
+              <path d="M12 14 L5 31 L10 28 L14 14 Z" fill="#8c2337"/>
+              <path d="M16 14 L23 32 L18 29 L14 14 Z" fill="#a22f46"/>
+              <circle cx="14" cy="12" r="3.5" fill="#d8687f"/>
+              <!-- Kunci emas -->
+              <circle cx="14" cy="24" r="8" fill="none" stroke="#c89a56" stroke-width="3.2"/>
+              <line x1="14" y1="32" x2="14" y2="58" stroke="#c89a56" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="14" y1="48" x2="21" y2="48" stroke="#c89a56" stroke-width="3" stroke-linecap="round"/>
+              <line x1="14" y1="54" x2="20" y2="54" stroke="#c89a56" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <defs>
+              <linearGradient id="lockGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f7e3c3"/>
+                <stop offset="48%" stop-color="#e5b98e"/>
+                <stop offset="100%" stop-color="#b85a6a"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <p id="pinPrompt" class="pin-prompt">tanggal yang kamu kira aku lupa</p>
+        <div id="pinDots" class="pin-dots" aria-label="Status PIN"></div>
+        <p id="pinError" class="pin-error" aria-live="polite"></p>
+
+        <div id="pinKeypad" class="pin-keypad">
+          <button type="button" class="key-btn" data-key="1">1</button>
+          <button type="button" class="key-btn" data-key="2">2</button>
+          <button type="button" class="key-btn" data-key="3">3</button>
+          <button type="button" class="key-btn" data-key="4">4</button>
+          <button type="button" class="key-btn" data-key="5">5</button>
+          <button type="button" class="key-btn" data-key="6">6</button>
+          <button type="button" class="key-btn" data-key="7">7</button>
+          <button type="button" class="key-btn" data-key="8">8</button>
+          <button type="button" class="key-btn" data-key="9">9</button>
+          <button type="button" class="key-btn key-muted" data-action="clear">C</button>
+          <button type="button" class="key-btn" data-key="0">0</button>
+          <button type="button" class="key-btn key-muted" data-action="del" aria-label="Hapus">⌫</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ANIMASI HATI BUNGA -->
+    <section id="scene-heart" class="scene">
+      <div class="heart-stage">
+        <div id="heartFlowers" class="heart-flowers"></div>
+        <div id="heartText" class="heart-text">
+          <span id="heartTo" class="heart-to">untuk</span>
+          <span id="heartName" class="heart-name">Maya</span>
+          <span id="heartFrom" class="heart-from">DARI ARGA</span>
+        </div>
+      </div>
+      <p id="heartHint" class="bottom-hint">Ketuk untuk membuka</p>
+    </section>
+
+    <!-- 3. RUANG GELAP & SAKLAR LAMPU -->
+    <section id="scene-dark" class="scene">
+      <div class="dark-content">
+        <p class="dark-title">kok gelap ya...</p>
+        <button id="lightSwitch" class="light-switch" aria-label="Nyalakan lampu">
+          <span class="switch-rocker"></span>
+        </button>
+        <p class="dark-sub">coba nyalain lampunya</p>
+      </div>
+    </section>
+
+    <!-- 4. SURPRISE / SELAMAT ULANG TAHUN -->
+    <section id="scene-surprise" class="scene warm-scene">
+      <div class="bunting" aria-hidden="true"></div>
+      <div class="balloons" aria-hidden="true">
+        <span class="balloon b1"></span>
+        <span class="balloon b2"></span>
+        <span class="balloon b3"></span>
+        <span class="balloon b4"></span>
+      </div>
+      <div id="confettiContainer" class="confetti-layer" aria-hidden="true"></div>
+      <div class="center-stack">
+        <p class="eyebrow-gold">SURPRISE!!</p>
+        <h1 class="big-title">SELAMAT ULANG<br>TAHUN</h1>
+        <p id="surpriseName" class="glow-name">Maya</p>
+      </div>
+      <button id="btnToNote" class="pill-btn subtle-next">lanjut ♥</button>
+    </section>
+
+    <!-- 5. CATATAN KECIL -->
+    <section id="scene-note" class="scene warm-scene">
+      <div class="bunting" aria-hidden="true"></div>
+      <div class="balloons" aria-hidden="true">
+        <span class="balloon b1"></span>
+        <span class="balloon b2"></span>
+        <span class="balloon b3"></span>
+      </div>
+      <div class="center-stack">
+        <p class="script-header">sebelum tiup lilin...</p>
+        <div class="note-card">
+          <div class="note-inner">
+            <p id="noteLabel" class="note-label">— CATATAN KECIL · 1</p>
+            <p id="noteText" class="note-text">Kamu beli kue sendiri karena ngira aku lupa, ya?</p>
+          </div>
+        </div>
+        <button id="btnToCake" class="pill-btn">sekarang... kue-nya 🎂</button>
+      </div>
+    </section>
+
+    <!-- 6. TIUP LILIN (TEKAN & TAHAN) -->
+    <section id="scene-cake" class="scene warm-scene">
+      <div class="bunting" aria-hidden="true"></div>
+      <div class="balloons" aria-hidden="true">
+        <span class="balloon b2"></span>
+        <span class="balloon b4"></span>
+      </div>
+      <div id="cakeConfetti" class="confetti-layer" aria-hidden="true"></div>
+
+      <div class="center-stack">
+        <p class="script-header">sekarang bagian paling penting 🎂</p>
+
+        <div id="cakeTouchArea" class="cake-stage" role="button" tabindex="0" aria-label="Tekan dan tahan kue untuk meniup lilin">
+          <svg viewBox="0 0 320 220" class="cake-svg">
+            <!-- Piring emas -->
+            <ellipse cx="160" cy="184" rx="132" ry="22" fill="#f7e7c4" stroke="#d8b982" stroke-width="2"/>
+            <ellipse cx="160" cy="180" rx="118" ry="16" fill="#fff7e6"/>
+
+            <!-- Badan kue -->
+            <path d="M58 118 L58 168 C58 184, 262 184, 262 168 L262 118 Z" fill="#fff4e0"/>
+            <!-- Bayangan lembut sisi kanan -->
+            <path d="M160 118 L262 118 L262 168 C262 184, 160 184, 160 184 Z" fill="rgba(222,193,155,0.22)"/>
+
+            <!-- Bintik polkadot warna pastel pada badan kue -->
+            <g opacity="0.9">
+              <circle cx="80" cy="148" r="4.5" fill="#f3a6b0"/>
+              <circle cx="96" cy="158" r="3" fill="#f4ca78"/>
+              <circle cx="112" cy="142" r="3.5" fill="#e88799"/>
+              <circle cx="126" cy="162" r="4.2" fill="#f2d38a"/>
+              <circle cx="145" cy="152" r="3" fill="#e991a0"/>
+              <circle cx="164" cy="164" r="4.5" fill="#d97b90"/>
+              <circle cx="182" cy="148" r="3.8" fill="#f5c976"/>
+              <circle cx="201" cy="160" r="3.2" fill="#ec95a6"/>
+              <circle cx="218" cy="144" r="4.4" fill="#d6788e"/>
+              <circle cx="236" cy="158" r="3.6" fill="#f3cb7d"/>
+              <circle cx="249" cy="145" r="2.8" fill="#ef9aaa"/>
+              <circle cx="72" cy="164" r="2.8" fill="#f2cb79"/>
+              <circle cx="105" cy="168" r="2.5" fill="#e28799"/>
+              <circle cx="192" cy="170" r="2.7" fill="#e28799"/>
+            </g>
+
+            <!-- Pinggiran krim bawah -->
+            <g fill="#fffaf0" stroke="#e9d8be" stroke-width="1">
+              <circle cx="64" cy="170" r="8"/><circle cx="78" cy="174" r="8"/>
+              <circle cx="94" cy="177" r="8"/><circle cx="110" cy="179" r="8"/>
+              <circle cx="127" cy="181" r="8"/><circle cx="144" cy="182" r="8"/>
+              <circle cx="160" cy="182" r="8"/><circle cx="176" cy="182" r="8"/>
+              <circle cx="193" cy="181" r="8"/><circle cx="210" cy="179" r="8"/>
+              <circle cx="226" cy="177" r="8"/><circle cx="242" cy="174" r="8"/>
+              <circle cx="256" cy="170" r="8"/>
+            </g>
+
+            <!-- Permukaan atas kue -->
+            <ellipse cx="160" cy="118" rx="102" ry="24" fill="#fffaf1" stroke="#e9d8bc" stroke-width="1.5"/>
+
+            <!-- Lelehan/scallop krim atas -->
+            <g fill="#fff7e9" stroke="#e9d8bd" stroke-width="1">
+              <circle cx="66" cy="122" r="9"/><circle cx="80" cy="130" r="9"/>
+              <circle cx="96" cy="135" r="9"/><circle cx="114" cy="138" r="9"/>
+              <circle cx="132" cy="140" r="9"/><circle cx="151" cy="141" r="9"/>
+              <circle cx="169" cy="141" r="9"/><circle cx="188" cy="140" r="9"/>
+              <circle cx="206" cy="138" r="9"/><circle cx="224" cy="135" r="9"/>
+              <circle cx="240" cy="130" r="9"/><circle cx="254" cy="122" r="9"/>
+            </g>
+
+            <!-- Lilin 1 (Ungu/Pink) -->
+            <g transform="translate(122,74)">
+              <rect x="0" y="0" width="9" height="40" rx="3" fill="#be5d8f"/>
+              <line x1="0" y1="8" x2="9" y2="2" stroke="#f6d5e6" stroke-width="2"/>
+              <line x1="0" y1="20" x2="9" y2="14" stroke="#f6d5e6" stroke-width="2"/>
+              <line x1="0" y1="32" x2="9" y2="26" stroke="#f6d5e6" stroke-width="2"/>
+              <line x1="4.5" y1="0" x2="4.5" y2="-6" stroke="#42322b" stroke-width="1.8"/>
+              <g class="flame-wrap">
+                <ellipse class="flame-glow" cx="4.5" cy="-14" rx="14" ry="18" fill="rgba(255,214,120,0.28)"/>
+                <path class="flame" d="M4.5 -27 C11 -17, 11 -8, 4.5 -6 C-2 -8, -2 -17, 4.5 -27 Z" fill="#ffb74d"/>
+                <path class="flame-inner" d="M4.5 -21 C7.5 -15, 7.5 -9, 4.5 -8 C1.5 -9, 1.5 -15, 4.5 -21 Z" fill="#fff7d6"/>
+              </g>
+              <circle class="smoke" cx="4.5" cy="-12" r="5" fill="#e8e2de"/>
+            </g>
+
+            <!-- Lilin 2 (Kuning) -->
+            <g transform="translate(155,68)">
+              <rect x="0" y="0" width="10" height="46" rx="3" fill="#e5b34f"/>
+              <line x1="0" y1="9" x2="10" y2="3" stroke="#fff3c9" stroke-width="2"/>
+              <line x1="0" y1="21" x2="10" y2="15" stroke="#fff3c9" stroke-width="2"/>
+              <line x1="0" y1="33" x2="10" y2="27" stroke="#fff3c9" stroke-width="2"/>
+              <line x1="5" y1="0" x2="5" y2="-6" stroke="#42322b" stroke-width="1.8"/>
+              <g class="flame-wrap">
+                <ellipse class="flame-glow" cx="5" cy="-15" rx="15" ry="20" fill="rgba(255,214,120,0.32)"/>
+                <path class="flame" d="M5 -29 C12 -18, 12 -8, 5 -6 C-2 -8, -2 -18, 5 -29 Z" fill="#ffb74d"/>
+                <path class="flame-inner" d="M5 -22 C8 -15, 8 -9, 5 -8 C2 -9, 2 -15, 5 -22 Z" fill="#fff7d6"/>
+              </g>
+              <circle class="smoke" cx="5" cy="-12" r="5.5" fill="#e8e2de"/>
+            </g>
+
+            <!-- Lilin 3 (Biru) -->
+            <g transform="translate(189,75)">
+              <rect x="0" y="0" width="9" height="40" rx="3" fill="#5e87be"/>
+              <line x1="0" y1="8" x2="9" y2="2" stroke="#dbeaff" stroke-width="2"/>
+              <line x1="0" y1="20" x2="9" y2="14" stroke="#dbeaff" stroke-width="2"/>
+              <line x1="0" y1="32" x2="9" y2="26" stroke="#dbeaff" stroke-width="2"/>
+              <line x1="4.5" y1="0" x2="4.5" y2="-6" stroke="#42322b" stroke-width="1.8"/>
+              <g class="flame-wrap">
+                <ellipse class="flame-glow" cx="4.5" cy="-14" rx="14" ry="18" fill="rgba(255,214,120,0.28)"/>
+                <path class="flame" d="M4.5 -27 C11 -17, 11 -8, 4.5 -6 C-2 -8, -2 -17, 4.5 -27 Z" fill="#ffb74d"/>
+                <path class="flame-inner" d="M4.5 -21 C7.5 -15, 7.5 -9, 4.5 -8 C1.5 -9, 1.5 -15, 4.5 -21 Z" fill="#fff7d6"/>
+              </g>
+              <circle class="smoke" cx="4.5" cy="-12" r="5" fill="#e8e2de"/>
+            </g>
+          </svg>
+        </div>
+
+        <p class="cake-title">tiup lilinnya, pelan-pelan</p>
+        <div class="blow-track"><div id="blowProgress" class="blow-fill"></div></div>
+        <p id="blowHint" class="blow-hint">tekan &amp; tahan kuenya.</p>
+      </div>
+    </section>
+
+    <!-- 7. SURAT GULUNG -->
+    <section id="scene-letter" class="scene warm-scene">
+      <div class="center-stack">
+        <p id="letterHeader" class="script-header">ada satu lagi, dari Arga</p>
+        <div class="scroll-wrapper">
+          <div id="letterScroll" class="letter-paper">
+            <div id="letterLines" class="letter-lines"></div>
+            <p id="letterSign" class="letter-sign"></p>
+          </div>
+          <div class="scroll-roller" aria-hidden="true"></div>
+        </div>
+        <button id="btnToInitial" class="pill-btn hidden-soft">lanjut 💛</button>
+      </div>
+    </section>
+
+    <!-- 8. HURUF "M" CAHAYA & POLAROID -->
+    <section id="scene-initial" class="scene dark-gallery-scene">
+      <div class="initial-stage">
+        <div id="dotLetter" class="dot-letter" aria-hidden="true"></div>
+        <div id="polaroidStage" class="polaroid-stage"></div>
+      </div>
+      <p id="initialCaption" class="initial-caption">tahun ini, tahun depan, sama aku ya</p>
+      <button id="btnToFinal" class="pill-btn subtle-next">lihat kartunya →</button>
+    </section>
+
+    <!-- 9. KARTU UCAPAN AKHIR & HARAPAN -->
+    <section id="scene-final" class="scene final-scene">
+      <div class="final-scroll-inner">
+        <article class="final-card">
+          <p id="finalHeader" class="final-header">— ULANG TAHUN MAYA —</p>
+          <div class="final-photo-wrap">
+            <img id="finalPhoto" src="foto-utama.jpg" alt="Foto kenangan" />
+            <span id="finalBadge" class="final-badge">nggak lupa</span>
+          </div>
+          <h2 id="finalName" class="final-name">Maya</h2>
+          <p id="finalDate" class="final-date">20 Desember 2026</p>
+          <p id="finalNote" class="final-note">kuenya udah di aku. nanti siang aku anter.</p>
+          <p id="finalFrom" class="final-from">dari Arga</p>
+        </article>
+
+        <div class="wish-box">
+          <label for="wishInput" class="wish-label">sekarang giliranmu — tulis harapanmu buat setahun ke depan ✍️</label>
+          <div class="textarea-wrap">
+            <textarea id="wishInput" maxlength="180" rows="3" placeholder="mis. semoga tahun ini aku lebih berani sama mimpiku sendiri..."></textarea>
+            <span id="wishCounter" class="wish-counter">0/180</span>
+          </div>
+          <button id="btnSendWish" class="pill-btn full-btn">Simpan &amp; Kirim Harapan 💌</button>
+          <p id="wishStatus" class="wish-status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
